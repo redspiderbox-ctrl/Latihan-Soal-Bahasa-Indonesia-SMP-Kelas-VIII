@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latihan Soal Bahasa Indonesia SMP Kelas VIII</title>
+  <style>
+    :root {
+      --primary-color: #1b5e20; /* Hijau Tua */
+      --primary-light: #4c8c4a;
+      --primary-dark: #003300;
+      --accent-color: #ffc107; /* Kuning Emas */
+      --bg-color: #f1f8e9;
+      --card-bg: #ffffff;
+      --text-color: #333;
+      --wa-color: #25D366;
+      --danger-color: #dc3545;
+      --success-color: #28a745;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', 'Roboto', Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      margin: 0;
+      padding: 0;
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+
+    /* --- HEADER --- */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 20px 5%;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary-color));
+      color: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .logo-box {
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+    }
+    
+    .logo-box img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .header .title h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .header .title p {
+      margin: 5px 0 0;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: 30px auto;
+      padding: 0 15px;
+    }
+
+    /* --- STUDENT INFO CARD --- */
+    .student-info {
+      background: var(--card-bg);
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      margin-bottom: 30px;
+      text-align: center;
+      border-left: 6px solid var(--accent-color);
+    }
+    .student-info h1 {
+      margin: 0 0 10px 0;
+      color: var(--primary-color);
+      font-size: 24px;
+    }
+    .student-info p {
+      margin: 5px 0;
+      font-size: 16px;
+      color: #555;
+    }
+    .student-info strong { color: var(--primary-dark); }
+    .sub-title {
+      display: inline-block;
+      background: #e8f5e9;
+      color: var(--primary-color);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-top: 10px;
+      letter-spacing: 1px;
+    }
+
+    /* --- QUESTION CARDS --- */
+    .question-card {
+      background: var(--card-bg);
+      margin-bottom: 20px;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      border: 1px solid #e0e0e0;
+      transition: transform 0.2s ease, border-color 0.2s;
+    }
+    .question-card:hover {
+      border-color: var(--primary-light);
+    }
+
+    .question-card.error-highlight {
+      border: 2px solid var(--danger-color);
+      background-color: #fff5f5;
+      animation: shake 0.5s;
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-5px); }
+      100% { transform: translateX(0); }
+    }
+
+    .question-text {
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: #2c3e50;
+      font-size: 16px;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .option-label:hover {
+      background: #f9f9f9;
+      border-color: var(--primary-light);
+    }
+    
+    .option-label input[type="radio"] {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #aaa;
+      border-radius: 50%;
+      margin-right: 15px;
+      outline: none;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .option-label input[type="radio"]:checked {
+      border-color: var(--primary-color);
+    }
+
+    .option-label input[type="radio"]:checked::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 10px; height: 10px;
+      background: var(--primary-color);
+      border-radius: 50%;
+    }
+
+    /* Feedback Styles */
+    .option-label.correct {
+      background-color: #d4edda !important;
+      border-color: var(--success-color) !important;
+      color: #155724;
+      font-weight: 500;
+    }
+    .option-label.correct::after {
+      content: ' ✓ Benar';
+      position: absolute;
+      right: 15px;
+      font-weight: bold;
+    }
+
+    .option-label.wrong {
+      background-color: #f8d7da !important;
+      border-color: var(--danger-color) !important;
+      color: #721c24;
+    }
+    .option-label.wrong::after {
+      content: ' ✗ Salah';
+      position: absolute;
+      right: 15px;
+      font-weight: bold;
+    }
+
+    .option-label.dimmed {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    /* --- ACTION BUTTONS --- */
+    .action-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 40px 0;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 35px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary-color);
+      color: white;
+    }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+    
+    .btn-whatsapp { 
+      background: var(--wa-color); 
+      color: white; 
+      display: none; 
+    }
+    .btn-whatsapp:hover { background: #1ebe57; transform: translateY(-2px); }
+
+    .btn-reset { 
+      background: white; 
+      color: var(--primary-color); 
+      border: 2px solid var(--primary-color); 
+      display: none; 
+    }
+    .btn-reset:hover { background: #f1f8e9; }
+
+    /* --- RESULT SECTION --- */
+    #result-section {
+      display: none;
+      text-align: center;
+      margin-top: 30px;
+      padding: 40px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      border-top: 8px solid var(--accent-color);
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .score-display {
+      font-size: 56px;
+      font-weight: 800;
+      color: var(--primary-color);
+      margin: 10px 0;
+      line-height: 1;
+    }
+
+    .grade-badge {
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-weight: bold;
+      color: white;
+      font-size: 16px;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .feedback-text {
+      font-size: 18px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #777;
+      font-size: 14px;
+      margin-top: 50px;
+      border-top: 1px solid #ddd;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .header { flex-direction: column; text-align: center; padding: 15px; }
+      .logo-box { margin-bottom: 10px; }
+      .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo-box">
+      <!-- Logo yang sama -->
+      <img src="https://z-cdn-media.chatglm.cn/files/5e458b2f-a2f9-4785-9480-10bb908f065b.png?auth_key=1870716478-5459edfa4480475db8a989d53dbeccb8-0-c0ab1cb154f721dcadc8f6af10f41448" alt="Logo Sapta Dwija Artam">
+    </div>
+    <div class="title">
+      <h2>SMPK Frateran Ndao-Ende</h2>
+      <p>Latihan Soal Bahasa Indonesia</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Info Siswa -->
+    <div class="student-info">
+      <h1>Latihan Soal Bahasa Indonesia Kelas VIII</h1>
+      <p>Nama: <strong>Lambertus Adam Lowo Ngole</strong></p>
+      <p>Kelas: <strong>VIII</strong></p>
+      <span class="sub-title">TEKS BACAAN & STRUKTUR KALIMAT</span>
+    </div>
+
+    <form id="quiz">
+      <div id="questions-container"></div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button type="button" class="btn btn-primary" id="submitBtn" onclick="checkAnswers()">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          Lihat Nilai
+        </button>
+        
+        <a href="#" target="_blank" id="waBtn" class="btn btn-whatsapp">
+          <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          Kirim Hasil ke WhatsApp
+        </a>
+
+        <button type="button" class="btn btn-reset" id="resetBtn" onclick="resetQuiz()">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+          Ulangi Latihan
+        </button>
+      </div>
+    </form>
+
+    <!-- Hasil Section -->
+    <div id="result-section">
+      <h2>Hasil Latihan Bahasa Indonesia</h2>
+      <div class="grade-badge" id="gradeBadge">MENUNGGU</div>
+      <div class="score-display"><span id="scoreVal">0</span> / 100</div>
+      <p class="feedback-text" id="feedbackText">Siap menunjukkan kemampuan Bahasa Indonesia?</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2024 SMPK Frateran Ndao-Ende. Media Pembelajaran Digital.</p>
+  </footer>
+
+  <script>
+    // DATA SOAL (1-25)
+    // Dikonsolidasi dari kode sumber
+    const dataSoal = [
+      // Soal 1-5
+      { q: "1. Gagasan utama dalam sebuah paragraf disebut …", o: ["Kalimat penjelas", "Ide pokok", "Kalimat tambahan", "Simpulan"], k: "B" },
+      { q: "2. Kalimat yang digunakan untuk memengaruhi pembaca agar mengikuti keinginan penulis disebut …", o: ["Kalimat narasi", "Kalimat deskripsi", "Kalimat persuasif", "Kalimat eksposisi"], k: "C" },
+      { q: "3. Cerita yang tidak benar-benar terjadi tetapi bersifat imajinatif disebut …", o: ["Biografi", "Fabel", "Nonfiksi", "Laporan"], k: "B" },
+      { q: "4. Tujuan teks prosedur adalah …", o: ["Menghibur pembaca", "Menceritakan pengalaman", "Memberi petunjuk melakukan sesuatu", "Menggambarkan suatu objek"], k: "C" },
+      { q: "5. Kata baku dari “praktek” adalah …", o: ["Praktek", "Praktik", "Peraktek", "Praktiek"], k: "B" },
+      
+      // Soal 6-25
+      { q: "6. Sinonim dari kata \"cerdas\" adalah …", o: ["Pandai", "Lambat", "Malas", "Bodoh"], k: "A" },
+      { q: "7. Lawan kata (antonim) dari \"maju\" adalah …", o: ["Mundur", "Cepat", "Naik", "Tinggi"], k: "A" },
+      { q: "8. Tokoh utama dalam cerita disebut …", o: ["Figuran", "Antagonis", "Protagonis", "Pendukung"], k: "C" },
+      { q: "9. Kalimat yang mengandung perintah disebut …", o: ["Kalimat berita", "Kalimat perintah", "Kalimat tanya", "Kalimat seru"], k: "B" },
+      { q: "10. Teks yang berisi hasil pengamatan disebut …", o: ["Teks deskripsi", "Teks prosedur", "Teks laporan", "Teks persuasi"], k: "C" },
+      { q: "11. Penggunaan tanda baca pada akhir kalimat perintah adalah …", o: ["Tanda tanya", "Titik", "Koma", "Tanda seru"], k: "D" },
+      { q: "12. Kata yang bermakna kias disebut …", o: ["Kata denotatif", "Kata konotatif", "Kata konkret", "Kata baku"], k: "B" },
+      { q: "13. Unsur pembangun puisi yang berkaitan dengan perasaan penyair disebut …", o: ["Tema", "Rima", "Amanat", "Perasaan"], k: "D" },
+      { q: "14. Kalimat yang menyatakan fakta disebut …", o: ["Kalimat opini", "Kalimat fakta", "Kalimat ajakan", "Kalimat saran"], k: "B" },
+      { q: "15. Kata hubung \"tetapi\" termasuk konjungsi …", o: ["Penambahan", "Pertentangan", "Pilihan", "Sebab"], k: "B" },
+      { q: "16. Cerita yang bertujuan memberi pelajaran moral disebut …", o: ["Legenda", "Fabel", "Cerpen", "Pantun"], k: "B" },
+      { q: "17. Informasi penting dalam teks biasanya terdapat pada …", o: ["Judul", "Awal paragraf", "Isi paragraf", "Kalimat utama"], k: "D" },
+      { q: "18. Teks yang berisi pendapat dan alasan disebut …", o: ["Teks eksposisi", "Teks narasi", "Teks prosedur", "Teks deskripsi"], k: "A" },
+      { q: "19. Bahasa yang digunakan dalam teks laporan bersifat …", o: ["Subjektif", "Imajinatif", "Objektif", "Emosional"], k: "C" },
+      { q: "20. Kata ganti orang pertama tunggal adalah …", o: ["Dia", "Mereka", "Kami", "Ia"], k: "C" }, // Catatan: Mengikuti kunci asal (Kami), meskipun secara gramatikal seharusnya jamak.
+      { q: "21. Tokoh yang menentang tokoh utama disebut …", o: ["Protagonis", "Antagonis", "Figuran", "Pendukung"], k: "B" },
+      { q: "22. Kalimat yang mengungkapkan perasaan disebut …", o: ["Kalimat berita", "Kalimat perintah", "Kalimat seru", "Kalimat tanya"], k: "C" },
+      { q: "23. Struktur teks berita yang berisi inti berita disebut …", o: ["Orientasi", "Peristiwa", "Kepala berita", "Penutup"], k: "C" },
+      { q: "24. Majas perbandingan secara langsung disebut …", o: ["Metafora", "Personifikasi", "Hiperbola", "Litotes"], k: "A" },
+      { q: "25. Kata tidak baku dari \"izin\" adalah …", o: ["Ijin", "Izinkan", "Mengizinkan", "Perizinan"], k: "A" }
+    ];
+
+    // Generator HTML
+    const container = document.getElementById('questions-container');
+    
+    dataSoal.forEach((item, index) => {
+      const card = document.createElement('div');
+      card.className = 'question-card';
+      card.id = `q${index + 1}`;
+
+      let optionsHTML = '';
+      item.o.forEach((text, i) => {
+        const val = String.fromCharCode(65 + i); // A, B, C, D
+        optionsHTML += `
+          <label class="option-label">
+            <input type="radio" name="q${index + 1}" value="${val}"> ${text}
+          </label>
+        `;
+      });
+
+      card.innerHTML = `
+        <div class="question-text">${item.q}</div>
+        <div class="options-grid">${optionsHTML}</div>
+      `;
+      container.appendChild(card);
+    });
+
+    // KUNCI JAWABAN (Otomatis dari data di atas)
+    const kunci = {};
+    dataSoal.forEach((item, index) => {
+      kunci[`q${index + 1}`] = item.k;
+    });
+
+    // FUNGSI VALIDASI & CEK
+    function checkAnswers() {
+      let soalKosong = [];
+
+      for (let i = 1; i <= dataSoal.length; i++) {
+        const checked = document.querySelector(`input[name="q${i}"]:checked`);
+        if (!checked) {
+          soalKosong.push(i);
+        }
+      }
+
+      if (soalKosong.length > 0) {
+        let pesan = "⚠️ PERHATIAN!\n\n";
+        pesan += "Anda belum menjawab semua soal.\n";
+        pesan += "Nomor soal yang belum diisi: " + soalKosong.slice(0, 10).join(", "); 
+        if (soalKosong.length > 10) pesan += ", dan lainnya...";
+        pesan += "\n\nMohon lengkapi semua jawaban sebelum melihat nilai.";
+        
+        alert(pesan);
+        
+        const firstEmptyId = `q${soalKosong[0]}`;
+        const element = document.getElementById(firstEmptyId);
+        if(element) {
+            element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            element.classList.add('error-highlight');
+            setTimeout(() => {
+                element.classList.remove('error-highlight');
+            }, 2000);
+        }
+        
+        return;
+      }
+
+      // Hitung Nilai
+      let score = 0;
+      const total = dataSoal.length;
+      const questionCards = document.querySelectorAll('.question-card');
+      
+      questionCards.forEach((card, index) => {
+        const qNum = index + 1;
+        const inputs = card.querySelectorAll('input[type="radio"]');
+        inputs.forEach(input => input.disabled = true);
+
+        const selected = card.querySelector('input[type="radio"]:checked');
+        const labels = card.querySelectorAll('.option-label');
+        const correctVal = kunci['q'+qNum];
+        const correctInput = card.querySelector(`input[type="radio"][value="${correctVal}"]`);
+
+        if (selected) {
+          if (selected.value === correctVal) {
+            score++;
+            selected.parentElement.classList.add('correct');
+          } else {
+            selected.parentElement.classList.add('wrong');
+            labels.forEach(lbl => {
+              if(lbl !== selected.parentElement) lbl.classList.add('dimmed');
+            });
+            if(correctInput) correctInput.parentElement.classList.remove('dimmed');
+            if(correctInput) correctInput.parentElement.classList.add('correct');
+          }
+        }
+      });
+
+      const finalScore = Math.round((score * 100) / total);
+      document.getElementById('scoreVal').textContent = finalScore;
+      
+      let gradeText = '';
+      let gradeColor = '';
+      let feedback = '';
+
+      if (finalScore >= 90) {
+        gradeText = 'A (SANGAT BAIK)'; gradeColor = '#28a745'; feedback = 'Luar biasa! Penguasaan bahasamu sangat baik.';
+      } else if (finalScore >= 80) {
+        gradeText = 'B (BAIK)'; gradeColor = '#17a2b8'; feedback = 'Bagus! Kamu jago berbahasa Indonesia.';
+      } else if (finalScore >= 70) {
+        gradeText = 'C (CUKUP)'; gradeColor = '#ffc107'; feedback = 'Cukup baik, perbanyak lagi membaca untuk meningkatkan kosakata.';
+      } else {
+        gradeText = 'D (KURANG)'; gradeColor = '#dc3545'; feedback = 'Jangan menyerah, ayo rajin membaca dan berlatih menulis.';
+      }
+
+      const gradeBadge = document.getElementById('gradeBadge');
+      gradeBadge.textContent = gradeText;
+      gradeBadge.style.backgroundColor = gradeColor;
+      document.getElementById('feedbackText').textContent = feedback;
+
+      // WhatsApp Message
+      const namaSiswa = "Lambertus Adam Lowo Ngole";
+      const kelasSiswa = "VIII";
+      const tanggal = new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+      let pesan = `*LAPORAN HASIL LATIHAN BAHASA INDONESIA*%0A%0A`;
+      pesan += `👤 Nama: ${namaSiswa}%0A`;
+      pesan += `🏫 Kelas: ${kelasSiswa}%0A`;
+      pesan += `📅 Tanggal: ${tanggal}%0A`;
+      pesan += `--------------------------------%0A`;
+      pesan += `📖 *Nilai: ${finalScore} / 100*%0A`;
+      pesan += `🏆 Predikat: ${gradeText}%0A`;
+      pesan += `--------------------------------%0A`;
+      pesan += `Catatan: ${feedback}`;
+
+      document.getElementById('waBtn').href = `https://wa.me/?text=${pesan}`;
+
+      // Tampilkan Hasil
+      document.getElementById('result-section').style.display = 'block';
+      document.getElementById('result-section').scrollIntoView({ behavior: 'smooth' });
+      
+      document.getElementById('submitBtn').style.display = 'none';
+      document.getElementById('waBtn').style.display = 'inline-flex';
+      document.getElementById('resetBtn').style.display = 'inline-flex';
+    }
+
+    function resetQuiz() {
+      const form = document.getElementById('quiz');
+      form.reset();
+      
+      document.querySelectorAll('.option-label').forEach(el => {
+        el.classList.remove('correct', 'wrong', 'dimmed');
+      });
+      
+      document.querySelectorAll('input[type="radio"]').forEach(el => el.disabled = false);
+
+      document.getElementById('result-section').style.display = 'none';
+      
+      document.getElementById('submitBtn').style.display = 'inline-flex';
+      document.getElementById('waBtn').style.display = 'none';
+      document.getElementById('resetBtn').style.display = 'none';
+      
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
