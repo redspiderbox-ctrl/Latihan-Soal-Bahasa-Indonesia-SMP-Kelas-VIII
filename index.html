@@ -189,37 +189,6 @@
       border-radius: 50%;
     }
 
-    /* Feedback Styles */
-    .option-label.correct {
-      background-color: #d4edda !important;
-      border-color: var(--success-color) !important;
-      color: #155724;
-      font-weight: 500;
-    }
-    .option-label.correct::after {
-      content: ' ✓ Benar';
-      position: absolute;
-      right: 15px;
-      font-weight: bold;
-    }
-
-    .option-label.wrong {
-      background-color: #f8d7da !important;
-      border-color: var(--danger-color) !important;
-      color: #721c24;
-    }
-    .option-label.wrong::after {
-      content: ' ✗ Salah';
-      position: absolute;
-      right: 15px;
-      font-weight: bold;
-    }
-
-    .option-label.dimmed {
-      opacity: 0.4;
-      pointer-events: none;
-    }
-
     /* --- ACTION BUTTONS --- */
     .action-buttons {
       display: flex;
@@ -386,7 +355,6 @@
 
   <script>
     // DATA SOAL (1-25)
-    // Dikonsolidasi dari kode sumber
     const dataSoal = [
       // Soal 1-5
       { q: "1. Gagasan utama dalam sebuah paragraf disebut …", o: ["Kalimat penjelas", "Ide pokok", "Kalimat tambahan", "Simpulan"], k: "B" },
@@ -410,7 +378,7 @@
       { q: "17. Informasi penting dalam teks biasanya terdapat pada …", o: ["Judul", "Awal paragraf", "Isi paragraf", "Kalimat utama"], k: "D" },
       { q: "18. Teks yang berisi pendapat dan alasan disebut …", o: ["Teks eksposisi", "Teks narasi", "Teks prosedur", "Teks deskripsi"], k: "A" },
       { q: "19. Bahasa yang digunakan dalam teks laporan bersifat …", o: ["Subjektif", "Imajinatif", "Objektif", "Emosional"], k: "C" },
-      { q: "20. Kata ganti orang pertama tunggal adalah …", o: ["Dia", "Mereka", "Kami", "Ia"], k: "C" }, // Catatan: Mengikuti kunci asal (Kami), meskipun secara gramatikal seharusnya jamak.
+      { q: "20. Kata ganti orang pertama tunggal adalah …", o: ["Dia", "Mereka", "Kami", "Ia"], k: "C" }, 
       { q: "21. Tokoh yang menentang tokoh utama disebut …", o: ["Protagonis", "Antagonis", "Figuran", "Pendukung"], k: "B" },
       { q: "22. Kalimat yang mengungkapkan perasaan disebut …", o: ["Kalimat berita", "Kalimat perintah", "Kalimat seru", "Kalimat tanya"], k: "C" },
       { q: "23. Struktur teks berita yang berisi inti berita disebut …", o: ["Orientasi", "Peristiwa", "Kepala berita", "Penutup"], k: "C" },
@@ -443,13 +411,13 @@
       container.appendChild(card);
     });
 
-    // KUNCI JAWABAN (Otomatis dari data di atas)
+    // KUNCI JAWABAN
     const kunci = {};
     dataSoal.forEach((item, index) => {
       kunci[`q${index + 1}`] = item.k;
     });
 
-    // FUNGSI VALIDASI & CEK
+    // FUNGSI VALIDASI & CEK (DIPERBARUI: TIDAK MENAMPILKAN JAWABAN BENAR/SALAH)
     function checkAnswers() {
       let soalKosong = [];
 
@@ -485,32 +453,16 @@
       // Hitung Nilai
       let score = 0;
       const total = dataSoal.length;
-      const questionCards = document.querySelectorAll('.question-card');
       
-      questionCards.forEach((card, index) => {
-        const qNum = index + 1;
-        const inputs = card.querySelectorAll('input[type="radio"]');
-        inputs.forEach(input => input.disabled = true);
-
-        const selected = card.querySelector('input[type="radio"]:checked');
-        const labels = card.querySelectorAll('.option-label');
-        const correctVal = kunci['q'+qNum];
-        const correctInput = card.querySelector(`input[type="radio"][value="${correctVal}"]`);
-
-        if (selected) {
-          if (selected.value === correctVal) {
-            score++;
-            selected.parentElement.classList.add('correct');
-          } else {
-            selected.parentElement.classList.add('wrong');
-            labels.forEach(lbl => {
-              if(lbl !== selected.parentElement) lbl.classList.add('dimmed');
-            });
-            if(correctInput) correctInput.parentElement.classList.remove('dimmed');
-            if(correctInput) correctInput.parentElement.classList.add('correct');
-          }
+      // KITA HANYA MENGHITUNG SKOR, TANPA MERUBAH TAMPILAN OPSI (HILANGKAN BAGIAN MARKUP)
+      for (let i = 1; i <= total; i++) {
+        const checked = document.querySelector(`input[name="q${i}"]:checked`);
+        if (checked && checked.value === kunci["q"+i]) {
+          score++;
         }
-      });
+        // Opsional: Disable inputs agar tidak bisa diganti setelah submit
+        document.querySelectorAll(`input[name="q${i}"]`).forEach(el => el.disabled = true);
+      }
 
       const finalScore = Math.round((score * 100) / total);
       document.getElementById('scoreVal').textContent = finalScore;
@@ -564,10 +516,12 @@
       const form = document.getElementById('quiz');
       form.reset();
       
+      // Hapus semua class feedback jika ada (walaupun tidak digunakan di versi ini)
       document.querySelectorAll('.option-label').forEach(el => {
         el.classList.remove('correct', 'wrong', 'dimmed');
       });
       
+      // Enable inputs
       document.querySelectorAll('input[type="radio"]').forEach(el => el.disabled = false);
 
       document.getElementById('result-section').style.display = 'none';
